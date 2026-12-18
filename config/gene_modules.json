@@ -1,0 +1,40 @@
+{
+  "detection_gate": {
+    "threshold": 0.10,
+    "scope": "per_section",
+    "sensitivity_thresholds": [0.05, 0.10, 0.20],
+    "note": "A gene is eligible within a section only when detected in at least this fraction of spots in that section."
+  },
+  "modules": {
+    "IMPORT": ["TFRC", "SLC11A2", "STEAP3", "SLC39A8", "SLC39A14", "SLC46A1"],
+    "STORAGE": ["FTH1", "FTL", "MT1G", "MT2A"],
+    "EXPORT": ["SLC40A1", "CP"],
+    "FERRITINOPHAGY": ["NCOA4", "HERC2", "ATG7"],
+    "HEME": ["HMOX1", "HMOX2", "CD163", "FECH", "ABCB6"],
+    "CARRIERS": ["TF", "LCN2", "HAMP"],
+    "REGULATION": ["ACO1", "IREB2", "PCBP1", "PCBP2"],
+    "LIPID_PROMOTE": ["ACSL4", "LPCAT3"],
+    "LIPID_DEFENSE": ["GPX4", "AIFM2", "GCH1", "SLC3A2"],
+    "HYPOXIA": ["HIF1A", "VEGFA", "PGK1", "LDHA", "ENO1", "PKM"],
+    "AFS": ["AKR1C1", "AKR1C2", "FTL", "FTH1", "TXNRD1", "ABCB6", "BOLA2", "G6PD", "GSS", "ATG7", "HSPB1", "ATP6V0E1"]
+  },
+  "module_notes": {
+    "STORAGE": "MT1G and MT2A are metallothioneins treated as broad metal-sequestration markers, not iron-specific storage proteins.",
+    "AFS": "Antioxidant ferroptosis signature used as a prespecified continuous predictor in the GDSC2 analysis and as the selected panel in bulk and single-cell analyses."
+  },
+  "spatial_pairs": [
+    {"source": "TF", "target": "TFRC", "role": "ligand_receptor", "status": "primary_endpoint"},
+    {"source": "HAMP", "target": "SLC40A1", "role": "regulator_target", "status": "secondary"},
+    {"source": "LCN2", "target": "LCN2", "role": "self_neighborhood", "status": "secondary"}
+  ],
+  "cell_type_markers": {
+    "hepatocytes": ["ALB", "TTR", "AFP"],
+    "macrophages": ["CD68", "CD163", "LST1"],
+    "T_cells": ["CD3D", "CD3E", "CD2"],
+    "endothelial": ["PECAM1", "VWF", "CLDN5"],
+    "stellate_fibroblast": ["COL1A1", "COL1A2", "ACTA2", "DCN"]
+  },
+  "seed": 20260517,
+  "neighbors_k": 6,
+  "n_permutations": 999
+}

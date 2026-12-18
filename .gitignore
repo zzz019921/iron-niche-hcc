@@ -1,0 +1,16 @@
+# Data and large binaries are not redistributed; obtain from the public archives
+data/
+*.tar
+*.h5
+*.h5ad
+*.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
